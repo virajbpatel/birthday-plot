@@ -18,18 +18,16 @@ st.set_page_config(
 '''
 # :birthday: Birthday Plot
 
-Browse GDP data from the [World Bank Open Data](https://data.worldbank.org/) website. As you'll
-notice, the data only goes to 2022 right now, and datapoints for certain years are often missing.
-But it's otherwise a great (and did I mention _free_?) source of data.
+Creates a unique graph for each day of the year. Provide number of points (1-10,000), day, and month (as numbers) and click enter!
 '''
 
 # Add some spacing
 ''
 ''
 
-N = st.number_input(label='Number of points', min_value=1, max_value=200, value=100)
-day = st.number_input(label='Day', min_value=1, max_value=31, value='min')
-month = st.number_input(label='Month', min_value=1, max_value=12, value='min')
+N = st.number_input(label='Number of points', min_value=1, max_value=10000, value=10000)
+day = st.number_input(label='Day', min_value=1, max_value=31, value=26)
+month = st.number_input(label='Month', min_value=1, max_value=12, value=12)
 
 if 11 <= day % 100 <= 13:
     suffix = 'th'
